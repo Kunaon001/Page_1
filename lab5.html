@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Board</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        #box-input {
+            margin-bottom: 15px;
+        }
+
+        #result, #counter-box {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ffffff;
+        }
+
+        .alert {
+            background-color: rgb(201, 5, 5);
+            color: white;
+        }
+
+        .match {
+            background-color: rgb(241, 159, 5);
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>กระดานบันทึกพฤติกรรม</h1>
+    <div id="box-input">
+        <input type="text" id="user-input" placeholder="พิมพ์อะไรบางอย่าง..." />
+        <button id="btn-action">กดเลย</button>
+    </div>
+    <div id="result">
+        <p>ข้อความปัจจุบัน: <span id="show-text">...</span></p>
+    </div>
+    <div id="counter-box">
+        <p>จำนวนคลิก: <span id="click-num">0</span></p>
+    </div>
+
+    <script>
+    //  CLICK COUNT //
+        const button = document.getElementById("btn-action");
+        const clickDisplay = document.getElementById("click-num");
+        const counterBox = document.getElementById("counter-box");
+
+        let clickTotal = 0;
+        const MAX_CLICK = 10;
+
+        button.addEventListener("click", function () {
+            clickTotal++;
+            clickDisplay.textContent = clickTotal;
+
+            if (clickTotal >= MAX_CLICK) {
+                counterBox.classList.add("alert");
+            }
+        });
+
+       
+    // 🔸 PART 2: KEYBOARD //
+        const input = document.getElementById("user-input");
+        const output = document.getElementById("show-text");
+        const resultBox = document.getElementById("result");
+        const SECRET_WORD = "Love NongKhemhom";
+
+        input.addEventListener("keyup", function () {
+            const value = input.value;
+
+            output.textContent = value;
+
+    // 🔸 PART 3: CONDITION // 
+            if (value === SECRET_WORD) {
+                resultBox.classList.add("match");
+            } else {
+                resultBox.classList.remove("match");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
